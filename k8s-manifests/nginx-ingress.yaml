@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-welcome-ingress
+  namespace: default
+  annotations:
+    # Enable SSL redirect
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    # Force SSL redirect
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # Enable cert-manager for automatic certificate management
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    # Additional security headers
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      add_header X-Frame-Options "SAMEORIGIN" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header X-XSS-Protection "1; mode=block" always;
+      add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - k8sdev.smileshosting.com
+    secretName: k8sdev-tls-secret
+  rules:
+  - host: k8sdev.smileshosting.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx-welcome-service
+            port:
+              number: 80

@@ -1,0 +1,46 @@
+# Kubernetes secrets and private keys
+*.key
+*.crt
+*.pem
+secrets/
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Backup files
+*.backup
+*.bak
+
+# PDF reports (optional, can be committed if desired)
+*.pdf
+
+# PowerShell specific
+*.ps1xml
+
+# Kubernetes local config
+kubeconfig
+*.kubeconfig
